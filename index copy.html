@@ -1,0 +1,14 @@
+---
+layout: default
+title: Research & Engineering
+description: Personal research website covering machine learning, computational biology, computing systems and applied mathematics.
+permalink: /
+---
+<section aria-labelledby="name" class="hero"><p class="kicker">Research &amp; engineering</p><h1 id="name">Naser Fadil Ali</h1><p class="lead">I am an independent student researcher interested in how intelligence, biological systems, and computation can be understood and engineered.</p><p class="intro">My work spans machine learning, computational biology, and efficient computing. I enjoy developing new methods, testing them through reproducible experiments, and learning the mathematics behind them.</p><div aria-label="Research interests" class="areas"><span>Machine learning</span><span>Computational biology</span><span>Computing systems</span><span>Applied mathematics</span></div>
+<p class="small"><a href="https://github.com/nf4d1l">GitHub</a></p>
+</section>
+<section id="research"><h2>Selected research</h2><p class="section-note">Manuscripts and investigations, with their current status.</p>{% include publications.html %}<p class="small"><a href="{{ '/research/' | relative_url }}">Research archive</a></p></section>
+<section id="projects"><h2>Current projects</h2><p class="section-note">A selection of research directions.</p>{% include projects.html %}</section>
+<section id="activity"><h2>Selected activity</h2>{% include activity.html %}</section>
+<section id="notes"><h2>Notes &amp; writing</h2><p class="section-note">Technical essays, paper walkthroughs and learning notes.</p>{% assign writing = site.posts | concat: site.paper_notes | concat: site.learning | sort: 'date' | reverse %}{% assign recent = writing | slice: 0, 5 %}{% include article-list.html items=recent %}<p><a href="{{ '/blog/' | relative_url }}">Blog</a> · <a href="{{ '/papers/' | relative_url }}">Paper notes</a> · <a href="{{ '/learning/' | relative_url }}">Learning</a></p></section>
+<section id="about"><h2>About</h2><p class="small">I approach research through mathematical reasoning, implementation and empirical testing. I am interested in interdisciplinary scientific computing.</p><p class="small"><a href="{{ '/about/' | relative_url }}">More about me</a></p></section>
