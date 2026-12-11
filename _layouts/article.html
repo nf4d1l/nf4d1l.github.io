@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="article"><p class="kicker">{% if page.collection == 'paper_notes' %}Paper notes{% elsif page.collection == 'learning' %}Learning{% else %}Blog{% endif %}</p><h1>{{ page.title | escape }}</h1><p class="article-meta">{{ page.date | date: '%d %B %Y' }} · {{ page.author | default: site.name | escape }}</p>
+{% include tags.html tags=page.tags %}
+{% if page.description %}<p class="intro">{{ page.description | escape }}</p>{% endif %}
+<div class="prose">{{ content }}</div>
+{% if page.references and page.references.size > 0 %}<section id="references"><h2>References</h2><ol class="references">{% for ref in page.references %}<li id="ref-{{ forloop.index }}">{{ ref.authors | escape }}{% if ref.year %} ({{ ref.year | escape }}){% endif %}. <cite>{{ ref.title | escape }}</cite>.{% if ref.venue %} {{ ref.venue | escape }}.{% endif %}{% if ref.url %} <a href="{{ ref.url | escape }}">Source</a>{% endif %}{% if ref.doi %} · <a href="https://doi.org/{{ ref.doi | escape }}">DOI</a>{% endif %}</li>{% endfor %}</ol></section>{% endif %}
+<section><h2>Suggested citation</h2><p class="small">{{ page.author | default: site.name | escape }} ({{ page.date | date: '%Y' }}). <cite>{{ page.title | escape }}</cite>. {{ page.url | absolute_url }}</p><pre><code id="bibtex">@misc{ali{{ page.date | date: '%Y' }}{{ page.slug | default: page.title | slugify | replace: '-', '' }},
+  author = { {{- page.author | default: site.name | escape -}} },
+  title = { {{- page.title | escape -}} },
+  year = { {{- page.date | date: '%Y' -}} },
+  url = { {{- page.url | absolute_url -}} }
+}</code></pre><button type="button" data-copy="bibtex">Copy BibTeX</button><span class="small" id="copy-status" role="status"></span></section></article>
