@@ -1,1 +1,0 @@
-{% if include.tags and include.tags.size > 0 %}<div class="tag-list" aria-label="Tags">{% for tag in include.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag | escape }}</a>{% endfor %}</div>{% endif %}

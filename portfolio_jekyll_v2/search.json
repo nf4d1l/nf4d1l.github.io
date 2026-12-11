@@ -1,8 +1,0 @@
----
-layout: null
-sitemap: false
----
-{% assign docs = site.posts | concat: site.paper_notes | concat: site.learning | concat: site.projects %}
-{% assign pages = site.pages | where_exp: 'p', 'p.title != nil' %}
-{% assign first = true %}
-[{% for item in pages %}{% unless item.noindex or item.sitemap == false %}{% unless first %},{% endunless %}{% assign first = false %}{"title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"description":{{ item.description | default: '' | jsonify }},"tags":"","text":""}{% endunless %}{% endfor %}{% for item in docs %}{% unless first %},{% endunless %}{% assign first = false %}{"title":{{ item.title | jsonify }},"url":{{ item.url | relative_url | jsonify }},"description":{{ item.description | default: '' | jsonify }},"tags":{{ item.tags | join: ' ' | jsonify }},"text":{{ item.content | markdownify | strip_html | normalize_whitespace | truncate: 50000 | jsonify }}}{% endfor %}{% for item in site.data.publications %}{% unless first %},{% endunless %}{% assign first = false %}{"title":{{ item.title | jsonify }},"url":{{ '/research/' | relative_url | append: '#' | append: item.id | jsonify }},"description":{{ item.description | jsonify }},"tags":"research","text":{{ item.status | jsonify }}}{% endfor %}]
