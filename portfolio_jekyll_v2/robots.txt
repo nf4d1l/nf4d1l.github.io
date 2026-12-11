@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nf4d1l.github.io/sitemap.xml

@@ -1,0 +1,4 @@
+---
+layout: default
+---
+<article><p class="kicker">Research project · {{ page.area | escape }}</p><h1>{{ page.title | escape }}</h1><p class="meta">{{ page.status | escape }}</p><p class="intro">{{ page.description | escape }}</p>{% include tags.html tags=page.tags %}<div class="prose">{{ content }}</div>{% if page.links %}<section><h2>Resources</h2><ul>{% for link in page.links %}<li><a href="{{ link.url | escape }}">{{ link.label | escape }}</a></li>{% endfor %}</ul></section>{% endif %}<p><a href="{{ '/projects/' | relative_url }}">All projects</a></p></article>

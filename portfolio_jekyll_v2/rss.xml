@@ -1,0 +1,6 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>{{ site.title | xml_escape }}</title><link>{{ '/' | absolute_url | xml_escape }}</link><description>{{ site.description | xml_escape }}</description><language>en</language>{% assign items = site.posts | concat: site.paper_notes | concat: site.learning | sort: 'date' | reverse %}{% for item in items limit: 30 %}<item><title>{{ item.title | xml_escape }}</title><link>{{ item.url | absolute_url | xml_escape }}</link><guid isPermaLink="true">{{ item.url | absolute_url | xml_escape }}</guid><pubDate>{{ item.date | date_to_rfc822 }}</pubDate><description>{{ item.description | default: item.excerpt | strip_html | xml_escape }}</description>{% for tag in item.tags %}<category>{{ tag | xml_escape }}</category>{% endfor %}</item>{% endfor %}</channel></rss>
