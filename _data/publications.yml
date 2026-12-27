@@ -1,3 +1,20 @@
+- id: selective-solver-routing
+  year: 2026
+  title: "Selective Scientific Solver Routing: The Reliability–Coverage–Compute Pareto Frontier under Distribution Shift"
+  authors: [Naser Fadil Ali]
+  status: Accepted paper · MultiRobust workshop at AAAI 2027
+  description: VerifyRoute had the highest reliability on attempted tasks among six policies, but attempted only 41.3% of tasks. Simpler policies produced more verified results overall.
+  paper_url: https://openreview.net/forum?id=LJMJRcPc7J
+  url: /projects/verifyroute/
+  url_label: Results by test split
+- id: lace-v2
+  year: 2026
+  title: Hardware-Aware Memory Layout Selection for Triton GPU Kernels under Exposed Conversion Latency
+  authors: [Naser Fadil Ali]
+  description: Moving layout conversions outside a loop helped cached workloads on AMD MI300X and slowed streaming workloads. I compared both regimes with NVIDIA L4 measurements.
+  status: LACE v2.0 · Independent research report · December 2026
+  url: /projects/lace-v2/
+  url_label: Cross-vendor measurements
 - year: 2026
   title: Hardware-Aware Memory Layout Selection for Triton GPU Kernels under Conversion Overheads
   description: Investigating when hardware-aware layout choices improve GPU kernel performance and when conversion costs offset
@@ -6,6 +23,7 @@
   venue: TritonNext 2027
   url: https://tritonnext.flagos.io/2027
   url_label: Conference website
+  paper_url: /projects/gpu-kernels/
   kind: poster
   presentation_year: 2027
   id: triton-layouts

@@ -1,9 +1,11 @@
 ---
 layout: page
-title: Academic activity
+title: Curriculum vitae
 description: A concise record of selected academic and technical activities.
 permalink: /cv/
 ---
+[Download my research résumé (PDF, one page)](/assets/documents/cv.pdf)
+
 ## Selected research
 
 {% include publications.html %}
